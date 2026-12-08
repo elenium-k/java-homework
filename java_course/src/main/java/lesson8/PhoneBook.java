@@ -1,0 +1,18 @@
+package lesson8;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class PhoneBook {
+    private final Map<String, List<String>> book = new HashMap<>();
+
+    public void add(String surname, String phoneNumber) {
+        book.computeIfAbsent(surname, k -> new ArrayList<>()).add(phoneNumber);
+    }
+
+    public List<String> get(String surname) {
+        return book.getOrDefault(surname, new ArrayList<>());
+    }
+}
